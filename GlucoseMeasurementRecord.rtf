@@ -1,0 +1,65 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import Foundation\
+\
+struct GlucoseMeasurementRecord: Codable \{\
+    var sequenceNumber: Int = 0\
+    var timestamp: Date = Date()\
+    var timeOffset: Int = 0\
+    var glucoseConcentrationMeasurementUnit: GlucoseConcentrationMeasurementUnit = .molesPerLitre\
+    var glucoseConcentrationValue: Float = 0.0\
+    var type: Int = 0\
+    var sampleLocationInteger: Int = 0\
+    var testBloodType: String = "Capillary Whole blood"\
+    var sampleLocation: String = "Earlobe"\
+    var sensorStatusAnnunciation: SensorStatusAnnunciation?\
+\
+    enum GlucoseConcentrationMeasurementUnit: String, Codable \{\
+        case molesPerLitre = "mol/L"\
+        case kilogramPerLitre = "kg/L"\
+    \}\
+\
+    init() \{\
+        self.testBloodType = GlucoseMeasurementRecord.getBloodType(for: type)\
+        self.sampleLocation = GlucoseMeasurementRecord.getSampleLocation(for: sampleLocationInteger)\
+    \}\
+\
+    func convertGlucoseConcentrationValueToMilligramsPerDeciliter() -> String \{\
+        return "\\(glucoseConcentrationValue * 100_000) mg/dL"\
+    \}\
+\
+    static func getBloodType(for type: Int) -> String \{\
+        switch type \{\
+        case 0: return "Reserved for future use"\
+        case 1: return "Capillary Whole blood"\
+        case 2: return "Capillary Plasma"\
+        case 3: return "Venous Whole blood"\
+        case 4: return "Venous Plasma"\
+        case 5: return "Arterial Whole blood"\
+        case 6: return "Arterial Plasma"\
+        case 7: return "Undetermined Whole blood"\
+        case 8: return "Undetermined Plasma"\
+        case 9: return "Interstitial Fluid (ISF)"\
+        case 10: return "Control Solution"\
+        default: return "Reserved for future use"\
+        \}\
+    \}\
+\
+    static func getSampleLocation(for location: Int) -> String \{\
+        switch location \{\
+        case 0: return "Reserved for future use"\
+        case 1: return "Finger"\
+        case 2: return "Alternate Site Test (AST)"\
+        case 3: return "Earlobe"\
+        case 4: return "Control solution"\
+        case 15: return "Sample Location value not available"\
+        default: return "Reserved for future use"\
+        \}\
+    \}\
+\}\
+}
